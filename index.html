@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Converter</title>
+
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(120deg, #89f7fe, #66a6ff);
+            background-size: 300% 300%;
+            animation: bgMove 12s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0%{ background-position: 0% 50%; }
+            50%{ background-position: 100% 50%; }
+            100%{ background-position: 0% 50%; }
+        }
+
+        .box{
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+
+            transform: translateX(-100%);
+            animation: slideIn 1.2s ease forwards;
+        }
+
+        @keyframes slideIn {
+            0%{
+                transform: translateX(-150%);
+                opacity: 0;
+            }
+            100%{
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        .label{
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="box">
+        <h2>Base Conversion</h2>
+
+        <label class="label">Number:</label>
+        <input type="text" id="d1">
+
+        <label class="label">From:</label>
+        <select id="from">
+            <option value="d">Decimal</option>
+            <option value="b">Binary</option>
+            <option value="o">Octal</option>
+            <option value="h">Hexadecimal</option>
+        </select>
+
+        <label class="label">To:</label>
+        <select id="to">
+            <option value="d">Decimal</option>
+            <option value="b">Binary</option>
+            <option value="o">Octal</option>
+            <option value="h">Hexadecimal</option>
+        </select>
+
+        <button onclick="cov()">Convert</button>
+
+        <label class="label">Result:</label>
+        <input type="text" id="res" readonly>
+    </div>
+
+    <script>
+        function cov(){
+            let num = document.getElementById("d1").value.trim();
+            let userfrominput = document.getElementById("from").value;
+            let usertoinput = document.getElementById("to").value;
+
+            let result;
+            let dec_num;
+
+            if(userfrominput == "b")
+             dec_num = parseInt(num, 2);
+            else if(userfrominput == "o")
+             dec_num = parseInt(num, 8);
+            else if(userfrominput == "d")
+             dec_num = parseInt(num, 10);
+            else 
+             dec_num = parseInt(num, 16);
+
+            if(usertoinput == "b") 
+              result = dec_num.toString(2);
+            else if(usertoinput == "o") 
+              result = dec_num.toString(8);
+            else if(usertoinput == "d") 
+              result = dec_num.toString(10);
+            else 
+              result = dec_num.toString(16);
+
+            document.getElementById("res").value = result;
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
